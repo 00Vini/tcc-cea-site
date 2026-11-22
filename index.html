@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema Cibernético-Físico para CEA | Projeto de Formatura 2026 – PCS/USP</title>
+<meta name="description" content="Protótipo de câmara de cultivo automatizada com segurança em cada enlace e criptografia pós-quântica. Projeto de Formatura 2026, Engenharia de Computação, Escola Politécnica da USP.">
+<style>
+:root{--roxo:#6600FF;--roxo-escuro:#3b1a8f;--verde:#2e7d32;--verde-claro:#e8f5e9;--texto:#1d1d1f;--suave:#55595f;--fundo:#ffffff;--faixa:#f4f6f9;--borda:#dde2ea;--vermelho:#c00000}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--texto);background:var(--fundo);line-height:1.6;font-size:17px}
+a{color:var(--roxo)}
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);border-bottom:1px solid var(--borda);backdrop-filter:blur(6px)}
+nav .in{max-width:960px;margin:0 auto;padding:0 16px;display:flex;gap:18px;align-items:center;height:56px;overflow-x:auto;white-space:nowrap}
+nav b{color:var(--roxo);margin-right:auto}
+nav a{text-decoration:none;color:var(--suave);font-size:15px}
+nav a:hover{color:var(--roxo)}
+header{background:linear-gradient(135deg,var(--roxo-escuro),var(--roxo) 60%,#8f4dff);color:#fff;text-align:center;padding:64px 16px 56px}
+header .sup{font-size:14px;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+header h1{font-size:clamp(26px,4.6vw,42px);line-height:1.2;margin:14px auto 18px;max-width:900px}
+header p{text-align:center}
+header .aut{font-size:18px;margin:0}
+header .ori{font-size:15px;opacity:.92;margin:6px 0 0}
+.botoes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.botoes a{background:#fff;color:var(--roxo-escuro);text-decoration:none;font-weight:700;padding:10px 20px;border-radius:999px;font-size:15px}
+.botoes a:hover{background:#efe7ff}
+main{max-width:960px;margin:0 auto;padding:8px 16px 40px}
+section{padding:36px 0 8px;border-bottom:1px solid var(--borda)}
+section:last-child{border-bottom:0}
+h2{color:var(--roxo);font-size:28px;margin:0 0 14px}
+h3{font-size:20px;margin:24px 0 8px}
+p{margin:0 0 14px;text-align:justify;hyphens:auto}
+figure{margin:22px 0;text-align:center}
+figure svg,figure img{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--suave);margin-top:8px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.foto{max-width:380px;margin:0 auto}
+.foto img{border-radius:8px}
+.pocs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0 8px}
+.poc{background:var(--faixa);border:1px solid var(--borda);border-top:4px solid var(--roxo);border-radius:8px;padding:16px}
+.poc h3{margin:0 0 6px;font-size:18px;color:var(--roxo-escuro)}
+.poc p{font-size:15px;text-align:left;margin:0}
+.numeros{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0}
+.num{background:var(--faixa);border-radius:8px;padding:16px;text-align:center}
+.num b{display:block;font-size:30px;color:var(--roxo-escuro)}
+.num span{font-size:14px;color:var(--suave)}
+.tabela{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 6px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--borda)}
+thead th{border-top:2px solid #333;border-bottom:1px solid #333}
+tbody tr:last-child td{border-bottom:2px solid #333}
+td.n{text-align:right;font-weight:700;white-space:nowrap}
+caption{caption-side:top;text-align:left;font-size:14px;color:var(--suave);padding-bottom:6px}
+.verificar,.verificar td,.verificar th,.verificar caption{color:var(--vermelho)}
+.hip{background:var(--verde-claro);border-left:4px solid var(--verde);padding:14px 18px;border-radius:6px;margin:12px 0}
+.hip p{margin:0}
+.materiais{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.mat{display:block;border:1px solid var(--borda);border-radius:8px;padding:18px;text-decoration:none;color:var(--texto)}
+.mat:hover{border-color:var(--roxo)}
+.mat b{color:var(--roxo);display:block;font-size:18px}
+.mat span{font-size:14px;color:var(--suave)}
+.equipe{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.equipe ul{margin:0;padding-left:20px}
+footer{background:var(--faixa);text-align:center;font-size:14px;color:var(--suave);padding:24px 16px}
+@media (max-width:720px){body{font-size:16px}.duas,.pocs,.numeros,.materiais,.equipe{grid-template-columns:1fr}p{text-align:left}header{padding:44px 16px 40px}}
+</style>
+</head>
+<body>
+
+<nav><div class="in">
+  <b>CEA · C04</b>
+  <a href="#resumo">Resumo</a><a href="#motivacao">Motivação</a><a href="#metodologia">Metodologia</a><a href="#solucao">Solução</a><a href="#resultados">Resultados</a><a href="#conclusao">Conclusão</a><a href="#materiais">Materiais</a><a href="#equipe">Equipe</a>
+</div></nav>
+
+<header>
+  <div class="sup">Projeto de Formatura 2026 · PCS · Escola Politécnica da USP</div>
+  <h1>Desenvolvimento de um Sistema Cibernético-Físico para CEA: prototipagem de monitoramento e segurança</h1>
+  <p class="aut">Gabriel Silva Vilas · Natham Sanchez Pez · Vinicius Batista da Silva</p>
+  <p class="ori">Orientador: Prof. Dr. Carlos Eduardo Cugnasca · Coorientador: Prof. Dr. Victor Takashi Hayashi</p>
+  <div class="botoes">
+    <a href="assets/banner-c04-2026.pdf">Banner (PDF)</a>
+    <a href="assets/press-release-c04-2026.pdf">Press release (PDF)</a>
+  </div>
+</header>
+
+<main>
+
+<section id="resumo">
+  <h2>Resumo</h2>
+  <p>Este trabalho desenvolve e avalia um demonstrador de sistema cibernético-físico para agricultura em ambiente controlado (CEA), orientado à proteção do monitoramento, do controle e dos registros operacionais de um cultivo indoor. O setor farmacêutico e fitoterápico inspira os requisitos de segurança e de auditabilidade, e microverdes servem como cultura-modelo experimental. O método combina o modelo de referência RM-ODP com três provas de conceito (PoCs) incrementais. A PoC1 validou o fluxo de dados entre a borda, o gateway e o ambiente remoto. A PoC2 avaliou, no enlace entre o gateway e o ambiente remoto, a autenticação mútua, a autorização, a proteção do transporte, a troca híbrida de chaves e a assinatura dos registros de decisão. A PoC3 substituiu a comunicação da borda por uma malha BLE Mesh, protegida pela segurança nativa do protocolo.</p>
+</section>
+
+<section id="motivacao">
+  <h2>Motivação</h2>
+  <p>A agricultura em ambiente controlado é o cultivo de plantas em espaços fechados, nos quais sensores e atuadores automatizados mantêm temperatura, umidade, iluminação e irrigação em faixas definidas. Esse controle é desejável no setor farmacêutico e fitoterápico, que precisa padronizar o cultivo de plantas medicinais e manter registros confiáveis da produção.</p>
+  <p>Como esses dispositivos se comunicam pela rede, o cultivo fica suscetível a ataques cibernéticos. Um atacante pode copiar a receita de cultivo, injetar leituras falsas, alterar os comandos dos atuadores ou adulterar o histórico. O risco já é real em ambientes parecidos: em novembro de 2026, câmaras frias de bancos de sangue na França tiveram a temperatura alterada a distância por um ataque cibernético. Em um cultivo, ataques desse tipo podem perder um lote inteiro sem sinal visível na planta, causar prejuízo à empresa e invalidar os registros de produção.</p>
+  <h3>Objetivo</h3>
+  <p>Desenvolver e avaliar um sistema cibernético-físico para CEA que monitora e controla automaticamente as variáveis de um cultivo indoor e protege as comunicações e os registros contra sabotagem, espionagem, falsificação e repetição de mensagens, com mecanismos convencionais e pós-quânticos.</p>
+</section>
+
+<section id="metodologia">
+  <h2>Metodologia</h2>
+  <p>O sistema foi especificado com o modelo de referência RM-ODP, pelas visões empresarial, informacional, computacional, de engenharia e tecnológica. Da visão empresarial saíram os requisitos funcionais e de segurança, e cada requisito foi associado a um cenário de ataque e à evidência que o comprova.</p>
+  <p>A implementação seguiu três provas de conceito incrementais, cada uma construída sobre a anterior e avaliada em bancada com ataques reproduzíveis e medição de custo.</p>
+  <div class="pocs">
+    <div class="poc"><h3>PoC1 · Ciclo básico</h3><p>Coletar as leituras, decidir no gateway, acionar os atuadores e guardar e exibir os dados na nuvem.</p></div>
+    <div class="poc"><h3>PoC2 · Enlace externo</h3><p>Proteger a ligação entre o gateway e a nuvem, que passa pela internet: identificar as duas pontas, limitar o que cada uma pode fazer, cifrar o tráfego com proteção pós-quântica e tornar cada decisão verificável.</p></div>
+    <div class="poc"><h3>PoC3 · Borda em malha</h3><p>Proteger a comunicação dentro da câmara, entre os nós e o gateway, com uma rede em malha que cifra as mensagens e descarta as repetidas ou forjadas.</p></div>
+  </div>
+</section>
+
+<section id="solucao">
+  <h2>Solução</h2>
+  <div class="duas">
+    <div>
+      <p>O protótipo é uma câmara de cultivo de microverdes. Nós sensores ESP32 medem temperatura e umidade do ar, umidade do solo e iluminância. O motor de decisão no gateway, uma Raspberry Pi 3B+, compara as leituras com as faixas e o fotoperíodo definidos pelo usuário e comanda a ventilação, a bomba de irrigação e a iluminação LED, como mostra a Figura 1.</p>
+      <p>Como o gateway decide localmente, a nuvem não participa do laço de controle, e o cultivo continua controlado mesmo sem internet. A nuvem guarda o histórico, verifica a assinatura de cada decisão e apresenta o cultivo em um painel web.</p>
+    </div>
+    <figure class="foto"><img src="assets/camara.jpg" alt="Câmara de cultivo do protótipo com iluminação LED e vasos de microverdes"><figcaption>Câmara de cultivo do protótipo.</figcaption></figure>
+  </div>
+  <figure><svg viewBox="0 0 600 180" role="img" aria-label="Sensores ligados ao motor de decisão no gateway, que comanda os atuadores">
+            <defs><marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4b5b77"/></marker></defs>
+            <g font-size="14" text-anchor="middle" fill="#1b1b1b">
+              <text x="80" y="13" font-weight="700" fill="#6600FF">Sensores</text>
+              <text x="522" y="38" font-weight="700" fill="#6600FF">Atuadores</text>
+              <g fill="#fff" stroke="#4b5b77" stroke-width="1.5">
+                <rect x="5" y="20" width="150" height="34" rx="6"/><rect x="5" y="60" width="150" height="34" rx="6"/>
+                <rect x="5" y="100" width="150" height="34" rx="6"/><rect x="5" y="140" width="150" height="34" rx="6"/>
+                <rect x="447" y="46" width="150" height="34" rx="6"/><rect x="447" y="88" width="150" height="34" rx="6"/><rect x="447" y="130" width="150" height="34" rx="6"/>
+                <rect x="222" y="8" width="156" height="40" rx="6" stroke-dasharray="5 4"/>
+                <rect x="228" y="76" width="144" height="52" rx="6" stroke="#6600FF" stroke-width="2.5"/>
+              </g>
+              <text x="80" y="42">Temperatura do ar</text><text x="80" y="82">Umidade do ar</text>
+              <text x="80" y="122">Umidade do solo</text><text x="80" y="162">Iluminância</text>
+              <text x="300" y="25">Usuário: faixas</text><text x="300" y="41">e fotoperíodo</text>
+              <text x="300" y="98" font-weight="700">Motor de decisão</text><text x="300" y="116" font-size="12" fill="#666">gateway</text>
+              <text x="522" y="68">Ventilação</text><text x="522" y="110">Bomba de irrigação</text><text x="522" y="152">Iluminação LED</text>
+              <g stroke="#4b5b77" stroke-width="1.6" fill="none" marker-end="url(#seta)">
+                <line x1="155" y1="37" x2="226" y2="96"/><line x1="155" y1="77" x2="226" y2="99"/><line x1="155" y1="117" x2="226" y2="105"/><line x1="155" y1="157" x2="226" y2="108"/>
+                <line x1="372" y1="96" x2="445" y2="63"/><line x1="372" y1="102" x2="445" y2="105"/><line x1="372" y1="108" x2="445" y2="147"/>
+                <line x1="300" y1="48" x2="300" y2="74"/>
+              </g>
+            </g>
+          </svg><figcaption><b>Figura 1:</b> variáveis monitoradas e atuadores comandados pelo gateway.</figcaption></figure>
+  <p>A Figura 2 mostra as três camadas e a proteção de cada enlace. Na borda, os nós formam uma malha BLE Mesh, em que as mensagens trafegam cifradas com AES-CCM e o número de sequência descarta repetições. Entre o gateway e a nuvem, o TLS 1.3 usa autenticação mútua por certificados, lista de controle de acesso e troca de chaves híbrida, que combina um algoritmo clássico com um pós-quântico. Cada registro de decisão sai do gateway assinado com ML-DSA-44 e é verificado antes de ser guardado.</p>
+  <figure><svg viewBox="0 0 600 326" role="img" aria-label="Borda, gateway, nuvem e usuário, com a proteção de cada enlace em verde">
+            <defs><marker id="s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f2a44"/></marker></defs>
+            <g font-size="17" text-anchor="middle" fill="#1b1b1b">
+              <rect x="3" y="84" width="114" height="90" rx="7" fill="#fff" stroke="#4b5b77" stroke-width="1.8"/>
+              <text x="60" y="122" font-weight="700">Borda</text>
+              <text x="60" y="148" font-size="15" fill="#555">nós ESP32</text>
+              <rect x="163" y="84" width="114" height="90" rx="7" fill="#fff" stroke="#4b5b77" stroke-width="1.8"/>
+              <text x="220" y="122" font-weight="700">Gateway</text>
+              <text x="220" y="148" font-size="15" fill="#555">Raspberry Pi</text>
+              <rect x="323" y="84" width="114" height="90" rx="7" fill="#fff" stroke="#4b5b77" stroke-width="1.8"/>
+              <text x="380" y="122" font-weight="700">Nuvem</text>
+              <text x="380" y="148" font-size="15" fill="#555">histórico</text>
+              <rect x="483" y="84" width="114" height="90" rx="7" fill="#fff" stroke="#4b5b77" stroke-width="1.8"/>
+              <text x="540" y="122" font-weight="700">Usuário</text>
+              <text x="540" y="148" font-size="15" fill="#555">painel web</text>
+              <line x1="120" y1="129.0" x2="160" y2="129.0" stroke="#1f2a44" stroke-width="2.4" marker-start="url(#s2)" marker-end="url(#s2)"/>
+              <line x1="140" y1="135.0" x2="140" y2="222" stroke="#2e7d32" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <rect x="65" y="222" width="150" height="100" rx="7" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.8"/>
+              <text x="140" y="252" font-weight="700" fill="#2e7d32">BLE Mesh</text>
+              <text x="140" y="280" font-size="16">AES-CCM</text>
+              <text x="140" y="304" font-size="16">nº de sequência</text>
+              <line x1="280" y1="129.0" x2="320" y2="129.0" stroke="#1f2a44" stroke-width="2.4" marker-start="url(#s2)" marker-end="url(#s2)"/>
+              <line x1="300" y1="135.0" x2="300" y2="222" stroke="#2e7d32" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <rect x="225" y="222" width="150" height="100" rx="7" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.8"/>
+              <text x="300" y="252" font-weight="700" fill="#2e7d32">TLS 1.3 mútuo</text>
+              <text x="300" y="280" font-size="16">troca híbrida</text>
+              <text x="300" y="304" font-size="16">ML-KEM</text>
+              <line x1="440" y1="129.0" x2="480" y2="129.0" stroke="#1f2a44" stroke-width="2.4" marker-start="url(#s2)" marker-end="url(#s2)"/>
+              <line x1="460" y1="135.0" x2="460" y2="222" stroke="#2e7d32" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <rect x="385" y="222" width="150" height="100" rx="7" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.8"/>
+              <text x="460" y="252" font-weight="700" fill="#2e7d32">HTTPS</text>
+              <text x="460" y="280" font-size="16">login por token</text>
+              <rect x="185" y="6" width="230" height="54" rx="7" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.8"/>
+              <text x="300" y="28" font-size="15">Registro de decisão</text>
+              <text x="300" y="50" font-size="15">assinado com <tspan font-weight="700" fill="#2e7d32">ML-DSA-44</tspan></text>
+              <line x1="300" y1="60" x2="300" y2="123.0" stroke="#2e7d32" stroke-width="1.5" stroke-dasharray="4 3"/>
+            </g>
+          </svg><figcaption><b>Figura 2:</b> camadas do sistema e a segurança de cada enlace (em verde).</figcaption></figure>
+</section>
+
+<section id="resultados">
+  <h2>Resultados</h2>
+  <div class="numeros">
+    <div class="num"><b>3</b><span>provas de conceito integradas</span></div>
+    <div class="num"><b>278 de 291</b><span>mensagens entregues pela malha BLE Mesh</span></div>
+    <div class="num"><b>2 h 36 min</b><span>de operação contínua da malha em bancada</span></div>
+  </div>
+  <h3>PoC1</h3>
+  <p>O ciclo completo entre as três camadas foi validado: as telemetrias chegaram ao ambiente remoto, as decisões foram tomadas no gateway e os comandos retornaram aos atuadores.</p>
+  <h3>PoC2</h3>
+  <p class="verificar">A PoC2 enfrentou um catálogo de 14 ataques em oito configurações de segurança, e cada bloqueio foi atribuído a um controle específico. O enlace protegido bloqueou espionagem, conexões não autenticadas, acessos fora da permissão e registros adulterados; só a reexecução de um registro já assinado passou por ele. A Tabela 1 mostra o custo da proteção pós-quântica.</p>
+  <div class="tabela"><table class="verificar">
+    <caption><b>Tabela 1:</b> custo da proteção pós-quântica (PoC2).</caption>
+    <thead><tr><th>Mecanismo</th><th>Comparação</th><th style="text-align:right">Efeito</th></tr></thead>
+    <tbody>
+      <tr><td>Troca híbrida X25519MLKEM768</td><td>taxa de conexões</td><td class="n">−11,2%</td></tr>
+      <tr><td>Assinatura ML-DSA-44</td><td>tempo ante ECDSA</td><td class="n">+14,8%</td></tr>
+    </tbody>
+  </table></div>
+  <h3>PoC3</h3>
+  <p>A malha BLE Mesh operou por 2 h 36 min: 278 mensagens de telemetria chegaram ao gateway e 13 se perderam (cerca de 4,5%), com retransmissão por caminhos de dois saltos. A malha descartou mensagens repetidas, cifradas com chave estrangeira ou de origem desconhecida, o que bloqueou na borda a reexecução de mensagens.</p>
+</section>
+
+<section id="conclusao">
+  <h2>Conclusão</h2>
+  <p>O demonstrador controla o ambiente automaticamente, protege as comunicações contra espionagem e mantém decisões verificáveis, com resistência pós-quântica a custo mensurável. O projeto parte de duas hipóteses:</p>
+  <div class="hip"><p><b>H1.</b> A arquitetura protege as comunicações internas e externas contra acesso não autorizado e modificações indevidas. Os ensaios das três PoCs a sustentam nos enlaces avaliados.</p></div>
+  <div class="hip"><p><b>H2.</b> A rede BLE Mesh mantém a conectividade entre os nós ativos quando um transmissor é perdido, pela retransmissão entre os próprios nós.</p></div>
+  <p>A mesma arquitetura pode proteger outros ambientes sensíveis, como estufas comerciais e câmaras frias, em que uma alteração remota nas condições causa prejuízo direto.</p>
+</section>
+
+<section id="materiais">
+  <h2>Materiais</h2>
+  <div class="materiais">
+    <a class="mat" href="assets/banner-c04-2026.pdf"><b>Banner</b><span>Pôster do projeto, 74 × 106 cm (PDF)</span></a>
+    <a class="mat" href="assets/press-release-c04-2026.pdf"><b>Press release</b><span>Texto de divulgação em uma página (PDF)</span></a>
+  </div>
+</section>
+
+<section id="equipe">
+  <h2>Equipe</h2>
+  <div class="equipe">
+    <div><h3>Integrantes</h3><ul><li>Gabriel Silva Vilas</li><li>Natham Sanchez Pez</li><li>Vinicius Batista da Silva</li></ul></div>
+    <div><h3>Orientação</h3><ul><li>Prof. Dr. Carlos Eduardo Cugnasca (orientador)</li><li>Prof. Dr. Victor Takashi Hayashi (coorientador)</li></ul></div>
+  </div>
+</section>
+
+</main>
+
+<footer>Projeto de Formatura 2026 · Grupo C04 · Departamento de Engenharia de Computação e Sistemas Digitais (PCS) · Escola Politécnica da Universidade de São Paulo</footer>
+
+</body>
+</html>
