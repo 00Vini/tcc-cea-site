@@ -435,15 +435,19 @@ footer b{color:#fff}
             </g>
           </svg><figcaption><b>Figura 2:</b> camadas do sistema e mecanismos de proteção de cada enlace (em verde).</figcaption></figure>
     <div class="revela">
-      <details><summary>Diagramas da arquitetura <span>borda, ambiente remoto, sequência de coleta e painel</span></summary><div class="corpo">
+      <details><summary>Diagramas da arquitetura <span>borda, ambiente remoto, sequência de coleta e telas do painel</span></summary><div class="corpo">
         <img src="assets/figs/fig04-02-arquitetura-borda.jpg" alt="Arquitetura da rede BLE Mesh até o túnel pós-quântico" loading="lazy">
         <figcaption>Rede BLE Mesh, com os nós sensor e atuador e o gateway, até o túnel pós-quântico.</figcaption>
         <img src="assets/figs/fig04-03-arquitetura-nuvem.jpg" alt="Arquitetura do túnel pós-quântico, ambiente remoto e interface do usuário" loading="lazy">
         <figcaption>Túnel pós-quântico, ambiente remoto e interface do usuário.</figcaption>
         <img src="assets/figs/fig04-04-seq-coleta-dados.jpg" alt="Diagrama de sequência da coleta de dados" loading="lazy">
         <figcaption>Sequência da coleta: leitura no nó, envio pela malha e publicação pelo gateway.</figcaption>
-        <img src="assets/figs/fig05-05-dashboard-poc1.jpg" alt="Painel web com as leituras dos sensores" loading="lazy">
-        <figcaption>Painel web de acompanhamento do cultivo.</figcaption></div></details>
+        <img src="assets/figs/fig05-05-painel.png" alt="Painel web com os valores atuais, as faixas da receita e o histórico ambiental" loading="lazy">
+        <figcaption>Painel web: valores atuais, faixas da receita e histórico ambiental.</figcaption>
+        <img src="assets/figs/fig05-06-painel-receita.jpg" alt="Tela de receita avançada com a linha do tempo das fases" loading="lazy">
+        <figcaption>Receita em fases: o gateway troca de fase sozinho ao fim de cada etapa.</figcaption>
+        <img src="assets/figs/fig05-07-painel-auditoria.jpg" alt="Tela de auditoria com o histórico de eventos do sistema" loading="lazy">
+        <figcaption>Auditoria: histórico de eventos, incluindo a verificação da assinatura ML-DSA-44 de cada decisão.</figcaption></div></details>
     </div>
   </div>
 </section>
@@ -495,7 +499,15 @@ footer b{color:#fff}
             <tr><td>3. Falsificação do gateway</td><td>Publicação aceita sem verificar a identidade</td><td>Publicação recusada; decisão forjada rejeitada pela assinatura</td></tr>
             <tr><td>4. Intermediário na rede local</td><td>Atacante entre o gateway e o roteador</td><td>Fora do escopo; conteúdo passa a trafegar cifrado</td></tr>
             <tr><td>5. Adulteração do histórico</td><td>Alteração sem nenhum indício</td><td>Alteração não impedida, mas detectada pela assinatura</td></tr>
-          </tbody></table></div></div></details>
+          </tbody></table></div>
+        <img src="assets/figs/fig05-ataque1-escuta-poc1.jpg" alt="Terminal do atacante exibindo mensagens MQTT em texto plano" loading="lazy">
+        <figcaption>PoC1: escuta anônima do tópico raiz, com receita, telemetria, decisões e estado do gateway em texto plano.</figcaption>
+        <img src="assets/figs/fig05-ataque1-escuta-poc2.jpg" alt="Terminal do atacante sem telemetria após as medidas de segurança" loading="lazy">
+        <figcaption>PoC2: a mesma tentativa de escuta com as medidas de segurança, sem telemetria obtida.</figcaption>
+        <img src="assets/figs/fig05-ataque5-registro-poc2.png" alt="Registro de decisão alterado no banco de dados" loading="lazy">
+        <figcaption>PoC2: registro no banco após o mesmo script de adulteração.</figcaption>
+        <img src="assets/figs/fig05-ataque5-deteccao-poc2.png" alt="Verificação que aponta os registros adulterados" loading="lazy">
+        <figcaption>PoC2: registros adulterados identificados pela assinatura, inválida após a alteração do dado.</figcaption></div></details>
         <details><summary>Configuração do transporte</summary><div class="corpo">
           <p>A sessão utiliza TLS 1.3 com AES-256-GCM e o grupo híbrido imposto; clientes sem o grupo híbrido, em TLS 1.2, sem certificado ou com autoridade certificadora desconhecida são recusados. Os mesmos resultados foram obtidos ao repetir a verificação na bancada da PoC3.</p></div></details>
       </div>
@@ -503,6 +515,8 @@ footer b{color:#fff}
         <h3>PoC3: conectividade e segurança do enlace interno</h3>
         <p>Com a malha BLE Mesh, o ciclo da PoC1 se manteve: a decisão assinada foi emitida entre 10 e 70 ms após a chegada da leitura, e o comando voltou ao atuador pela malha. Os nós retransmitiram as mensagens uns dos outros, formando caminhos alternativos sem configuração de rotas, e um nó sem enlace direto com o gateway foi alcançado por dois saltos, com 96,7% de entrega.</p>
         <p>Havendo caminho alternativo, a desativação dos relays intermediários manteve a entrega entre 87% e 95%. Sem caminho alternativo, a interrupção do nó intermediário cortou a comunicação do nó da ponta, que voltou sem reconfiguração assim que o intermediário foi religado. Em 2 h 36 min de operação, 278 mensagens de telemetria chegaram ao gateway e 13 se perderam (cerca de 4,5%).</p>
+        <figure class="figura" style="max-width:760px;margin-left:auto;margin-right:auto"><img src="assets/figs/fig22-05-malha-relays.png" alt="Gráficos de barras do tráfego e da entrega da malha por número de relays ativos" loading="lazy"><figcaption><b>Figura 3:</b> efeito do número de relays ativos sobre o tráfego e a entrega da malha, em configurações de 60 s.</figcaption></figure>
+        <figure class="figura" style="max-width:760px;margin-left:auto;margin-right:auto"><img src="assets/figs/fig23-05-malha-falha-relay.png" alt="Mensagens recebidas por intervalo durante a interrupção do nó intermediário" loading="lazy"><figcaption><b>Figura 4:</b> mensagens recebidas pelo gateway na cadeia de dois saltos durante a interrupção do nó intermediário.</figcaption></figure>
         <details><summary>Ensaios de segurança do enlace interno <span>atacante sem credenciais da rede</span></summary><div class="corpo">
           <div class="tabela"><table><thead><tr><th>Ataque</th><th>Proteção</th><th>Resultado</th></tr></thead><tbody>
             <tr><td>Escuta do rádio sem a chave de rede</td><td>Cabeçalho ofuscado e conteúdo cifrado (AES-CCM)</td><td>Bloqueado</td></tr>
@@ -526,6 +540,7 @@ footer b{color:#fff}
         <h3>Operação em cultivo</h3>
         <p>O sistema completo, com a malha da PoC3 e os controles da PoC2, conduziu por 137 h um lote de microverdes de rabanete, com germinação no escuro e crescimento sob fotoperíodo de 18 h. O gateway registrou 98,3% das telemetrias esperadas, e o ambiente remoto verificou a assinatura ML-DSA-44 de todas as decisões recebidas em operação normal.</p>
         <p>A iluminância ficou na faixa-alvo em 94,6% das leituras, com a fita LED em controle de malha fechada, e a temperatura, em 100% da germinação e 91,9% do crescimento. A umidade do ar ficou acima do alvo nas duas fases, pois a maquete não tem atuador para essa variável, e a ventilação não resfria abaixo da temperatura ambiente. As sementes germinaram e seguiam em desenvolvimento ao fim do período analisado.</p>
+        <figure class="figura" style="max-width:680px;margin-left:auto;margin-right:auto"><img src="assets/figs/fig21-05-cultivo-series.png" alt="Séries de temperatura, umidade do ar, umidade do substrato e iluminância durante o cultivo" loading="lazy"><figcaption><b>Figura 5:</b> variáveis registradas pelo nó sensor durante o cultivo, com a faixa-alvo da receita em cinza.</figcaption></figure>
         <details><summary>Receita aplicada e maquete <span>duas fases, 47 h e 168 h</span></summary><div class="corpo">
           <div class="tabela"><table><thead><tr><th>Fase</th><th>Temperatura</th><th>Umidade do ar</th><th>Umidade do substrato</th><th>Iluminância</th></tr></thead><tbody>
             <tr><td>Germinação no escuro (47 h)</td><td>22,0 ± 2,5 °C</td><td>75 ± 10%</td><td>70 ± 8%</td><td>0 ± 50 lx, luz apagada</td></tr>
@@ -535,7 +550,9 @@ footer b{color:#fff}
           <img style="max-width:520px;margin:12px auto 4px" src="assets/figs/fig05-38a-maquete-aberta.jpg" alt="Maquete de cultivo com a iluminação acesa e as bandejas de cultivo" loading="lazy">
           <figcaption>Compartimento com a iluminação acesa e as bandejas de cultivo.</figcaption>
           <img style="max-width:520px;margin:12px auto 4px" src="assets/figs/fig05-38b-maquete-interior.jpg" alt="Interior da maquete, com o ventilador, a mangueira de irrigação e o reservatório" loading="lazy">
-          <figcaption>Interior da maquete, com o ventilador e a irrigação.</figcaption></div></details>
+          <figcaption>Interior da maquete, com o ventilador e a irrigação.</figcaption>
+          <img style="max-width:520px;margin:12px auto 4px" src="assets/figs/fig05-39-microverdes-crescimento.jpg" alt="Microverdes de rabanete em crescimento nos vasos, com sensores e mangueira de irrigação" loading="lazy">
+          <figcaption>Microverdes em crescimento, com os sensores e a mangueira de irrigação.</figcaption></div></details>
       </div>
     </div>
   </div>
