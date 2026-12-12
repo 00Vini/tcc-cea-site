@@ -347,7 +347,7 @@ footer b{color:#fff}
         <p>O demonstrador é uma câmara de cultivo de microverdes de rabanete, com paredes refletivas, iluminada por uma fita LED de cultivo com LEDs vermelhos, azuis e brancos e ventilada por ventiladores nas paredes laterais. Um reservatório no fundo abriga a bomba de irrigação.</p>
         <p>O sistema organiza-se em três camadas. Na borda, nós ESP32 realizam o sensoriamento e a atuação. O gateway, uma Raspberry Pi 3B+, toma as decisões de controle localmente e assina cada registro de decisão. O ambiente remoto armazena o histórico e oferece o painel de acompanhamento. Como o ambiente remoto não participa do laço de controle, o cultivo permanece controlado na ausência de conexão com a internet.</p>
       </div>
-      <figure class="foto-clara revela"><img src="assets/camara.jpg" alt="Câmara de cultivo do demonstrador com iluminação LED de cultivo"></figure>
+      <figure class="foto-clara revela"><img src="assets/camara-cultivo.jpg" alt="Câmara de cultivo com a fita LED acesa, os sensores e os microverdes nos vasos"></figure>
     </div>
     <div class="revela">
         <h3>Sensoriamento e atuação</h3>
@@ -435,13 +435,14 @@ footer b{color:#fff}
             </g>
           </svg><figcaption><b>Figura 2:</b> camadas do sistema e mecanismos de proteção de cada enlace (em verde).</figcaption></figure>
     <div class="revela">
-      <details><summary>Diagramas da arquitetura <span>borda, ambiente remoto, sequência de coleta e telas do painel</span></summary><div class="corpo">
+      <details><summary>Diagramas da arquitetura <span>borda e ambiente remoto</span></summary><div class="corpo">
         <img src="assets/figs/fig04-02-arquitetura-borda.jpg" alt="Arquitetura da rede BLE Mesh até o túnel pós-quântico" loading="lazy">
         <figcaption>Rede BLE Mesh, com os nós sensor e atuador e o gateway, até o túnel pós-quântico.</figcaption>
         <img src="assets/figs/fig04-03-arquitetura-nuvem.jpg" alt="Arquitetura do túnel pós-quântico, ambiente remoto e interface do usuário" loading="lazy">
-        <figcaption>Túnel pós-quântico, ambiente remoto e interface do usuário.</figcaption>
-        <img src="assets/figs/fig04-04-seq-coleta-dados.jpg" alt="Diagrama de sequência da coleta de dados" loading="lazy">
-        <figcaption>Sequência da coleta: leitura no nó, envio pela malha e publicação pelo gateway.</figcaption>
+        <figcaption>Túnel pós-quântico, ambiente remoto e interface do usuário.</figcaption></div></details>
+    </div>
+    <div class="revela">
+      <details><summary>Painel web <span>acompanhamento, receita em fases e auditoria</span></summary><div class="corpo">
         <img src="assets/figs/fig05-05-painel.png" alt="Painel web com os valores atuais, as faixas da receita e o histórico ambiental" loading="lazy">
         <figcaption>Painel web: valores atuais, faixas da receita e histórico ambiental.</figcaption>
         <img src="assets/figs/fig05-06-painel-receita.jpg" alt="Tela de receita avançada com a linha do tempo das fases" loading="lazy">
@@ -499,15 +500,7 @@ footer b{color:#fff}
             <tr><td>3. Falsificação do gateway</td><td>Publicação aceita sem verificar a identidade</td><td>Publicação recusada; decisão forjada rejeitada pela assinatura</td></tr>
             <tr><td>4. Intermediário na rede local</td><td>Atacante entre o gateway e o roteador</td><td>Fora do escopo; conteúdo passa a trafegar cifrado</td></tr>
             <tr><td>5. Adulteração do histórico</td><td>Alteração sem nenhum indício</td><td>Alteração não impedida, mas detectada pela assinatura</td></tr>
-          </tbody></table></div>
-        <img src="assets/figs/fig05-ataque1-escuta-poc1.jpg" alt="Terminal do atacante exibindo mensagens MQTT em texto plano" loading="lazy">
-        <figcaption>PoC1: escuta anônima do tópico raiz, com receita, telemetria, decisões e estado do gateway em texto plano.</figcaption>
-        <img src="assets/figs/fig05-ataque1-escuta-poc2.jpg" alt="Terminal do atacante sem telemetria após as medidas de segurança" loading="lazy">
-        <figcaption>PoC2: a mesma tentativa de escuta com as medidas de segurança, sem telemetria obtida.</figcaption>
-        <img src="assets/figs/fig05-ataque5-registro-poc2.png" alt="Registro de decisão alterado no banco de dados" loading="lazy">
-        <figcaption>PoC2: registro no banco após o mesmo script de adulteração.</figcaption>
-        <img src="assets/figs/fig05-ataque5-deteccao-poc2.png" alt="Verificação que aponta os registros adulterados" loading="lazy">
-        <figcaption>PoC2: registros adulterados identificados pela assinatura, inválida após a alteração do dado.</figcaption></div></details>
+          </tbody></table></div></div></details>
         <details><summary>Configuração do transporte</summary><div class="corpo">
           <p>A sessão utiliza TLS 1.3 com AES-256-GCM e o grupo híbrido imposto; clientes sem o grupo híbrido, em TLS 1.2, sem certificado ou com autoridade certificadora desconhecida são recusados. Os mesmos resultados foram obtidos ao repetir a verificação na bancada da PoC3.</p></div></details>
       </div>
@@ -541,16 +534,12 @@ footer b{color:#fff}
         <p>O sistema completo, com a malha da PoC3 e os controles da PoC2, conduziu por 137 h um lote de microverdes de rabanete, com germinação no escuro e crescimento sob fotoperíodo de 18 h. O gateway registrou 98,3% das telemetrias esperadas, e o ambiente remoto verificou a assinatura ML-DSA-44 de todas as decisões recebidas em operação normal.</p>
         <p>A iluminância ficou na faixa-alvo em 94,6% das leituras, com a fita LED em controle de malha fechada, e a temperatura, em 100% da germinação e 91,9% do crescimento. A umidade do ar ficou acima do alvo nas duas fases, pois a maquete não tem atuador para essa variável, e a ventilação não resfria abaixo da temperatura ambiente. As sementes germinaram e seguiam em desenvolvimento ao fim do período analisado.</p>
         <figure class="figura" style="max-width:680px;margin-left:auto;margin-right:auto"><img src="assets/figs/fig21-05-cultivo-series.png" alt="Séries de temperatura, umidade do ar, umidade do substrato e iluminância durante o cultivo" loading="lazy"><figcaption><b>Figura 5:</b> variáveis registradas pelo nó sensor durante o cultivo, com a faixa-alvo da receita em cinza.</figcaption></figure>
-        <details><summary>Receita aplicada e maquete <span>duas fases, 47 h e 168 h</span></summary><div class="corpo">
+        <details><summary>Receita aplicada <span>duas fases, 47 h e 168 h</span></summary><div class="corpo">
           <div class="tabela"><table><thead><tr><th>Fase</th><th>Temperatura</th><th>Umidade do ar</th><th>Umidade do substrato</th><th>Iluminância</th></tr></thead><tbody>
             <tr><td>Germinação no escuro (47 h)</td><td>22,0 ± 2,5 °C</td><td>75 ± 10%</td><td>70 ± 8%</td><td>0 ± 50 lx, luz apagada</td></tr>
             <tr><td>Crescimento com luz (168 h)</td><td>21,0 ± 3,0 °C</td><td>55 ± 10%</td><td>60 ± 10%</td><td>1.600 ± 90 lx, das 5 h às 23 h</td></tr>
           </tbody></table></div>
           <p>Nas duas fases, a ventilação periódica liga o ventilador a 50% por 2 min a cada 15 min, além do acionamento proporcional à temperatura.</p>
-          <img style="max-width:520px;margin:12px auto 4px" src="assets/figs/fig05-38a-maquete-aberta.jpg" alt="Maquete de cultivo com a iluminação acesa e as bandejas de cultivo" loading="lazy">
-          <figcaption>Compartimento com a iluminação acesa e as bandejas de cultivo.</figcaption>
-          <img style="max-width:520px;margin:12px auto 4px" src="assets/figs/fig05-38b-maquete-interior.jpg" alt="Interior da maquete, com o ventilador, a mangueira de irrigação e o reservatório" loading="lazy">
-          <figcaption>Interior da maquete, com o ventilador e a irrigação.</figcaption>
           <img style="max-width:520px;margin:12px auto 4px" src="assets/figs/fig05-39-microverdes-crescimento.jpg" alt="Microverdes de rabanete em crescimento nos vasos, com sensores e mangueira de irrigação" loading="lazy">
           <figcaption>Microverdes em crescimento, com os sensores e a mangueira de irrigação.</figcaption></div></details>
       </div>
