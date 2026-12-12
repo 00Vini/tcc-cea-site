@@ -39,7 +39,6 @@ thead th{border-top:2px solid currentColor;border-bottom:1px solid currentColor;
 tbody tr:last-child td{border-bottom:2px solid currentColor}
 td.n{text-align:right;font-weight:700;white-space:nowrap}
 caption{caption-side:top;text-align:left;font-size:14px;padding-bottom:6px;color:var(--suave)}
-.verificar,.verificar td,.verificar th,.verificar caption{color:var(--vermelho)}
 
 /* navegação */
 nav{position:fixed;inset:0 0 auto;z-index:20;background:rgba(22,12,34,.8);backdrop-filter:blur(10px)}
@@ -220,8 +219,9 @@ footer b{color:#fff}
 <section id="resumo">
   <div class="largura revela">
     <h2>Resumo</h2>
-    <p>Este trabalho desenvolve e avalia um demonstrador de sistema cibernético-físico para agricultura em ambiente controlado (CEA), orientado à proteção do monitoramento, do controle e dos registros operacionais de um cultivo indoor. O setor farmacêutico e fitoterápico inspira os requisitos de segurança e de auditabilidade, e microverdes servem como cultura-modelo experimental. O método combina o modelo de referência RM-ODP com três provas de conceito (PoCs) incrementais. A PoC1 validou o fluxo de dados entre a borda, o gateway e o ambiente remoto. A PoC2 avaliou, no enlace entre o gateway e o ambiente remoto, a autenticação mútua, a autorização, a proteção do transporte, a troca híbrida de chaves e a assinatura dos registros de decisão. A PoC3 substituiu a comunicação da borda por uma malha BLE Mesh, protegida pela segurança nativa do protocolo.</p>
-    <p class="palavras"><b>Palavras-chave:</b> agricultura em ambiente controlado; IoT; segurança cibernética; criptografia pós-quântica; criptografia leve.</p>
+    <p>Sistemas de agricultura em ambiente controlado (CEA) dependem de sensores, atuadores e redes para manter as condições de cultivo, o que expõe o processo físico a sabotagem, espionagem e falsificação de registros, riscos críticos em aplicações de alto valor, como a produção de insumos farmacêuticos e fitoterápicos. O objetivo deste trabalho é desenvolver e avaliar um sistema cibernético-físico (CPS) para CEA que monitore e controle automaticamente as variáveis ambientais de uma unidade de cultivo indoor, protegendo os processos automatizados e as informações sensíveis contra ataques cibernéticos. O sistema, organizado em borda, gateway e ambiente remoto, foi especificado com o modelo de referência RM-ODP e construído em três provas de conceito (PoCs) incrementais. A primeira implementa o controle do cultivo sem proteção e serve de linha de base para os ataques. A segunda protege o enlace entre o gateway e o ambiente remoto com TLS 1.3, autenticação mútua, autorização por identidade, troca de chaves híbrida pós-quântica e assinatura ML-DSA-44 dos registros de decisão. A terceira leva a comunicação da borda a uma malha BLE Mesh, com a segurança nativa do protocolo.</p>
+    <p>O sistema desenvolvido integrou segurança e conectividade ao controle do cultivo e foi operado em um cultivo real de microverdes de rabanete. No enlace externo, bloqueou os ataques previstos no escopo do projeto de escuta do tráfego, de injeção de leituras e comandos falsos e de falsificação do gateway. Na borda, descartou mensagens forjadas, repetidas ou de origem desconhecida. A conectividade foi mantida pela malha, que alcançou nós sem enlace direto com o gateway e, havendo caminho alternativo, continuou a entregar as mensagens quando nós intermediários deixaram de retransmiti-las. A proteção teve custo compatível com o controle, com aumento de 14,8% no tempo de assinatura e de 45 a 50 ms no processamento por decisão, sem atrasar a atuação.</p>
+    <p class="palavras"><b>Palavras-chave:</b> agricultura em ambiente controlado; IoT; segurança cibernética; criptografia pós-quântica.</p>
   </div>
 </section>
 
@@ -231,7 +231,7 @@ footer b{color:#fff}
     <div class="duas">
       <div class="revela">
         <p>A agricultura em ambiente controlado é o cultivo de plantas em espaços fechados, nos quais sensores e atuadores automatizados mantêm temperatura, umidade, iluminação e irrigação em faixas definidas. Esse controle é desejável no setor farmacêutico e fitoterápico, que precisa padronizar o cultivo de plantas medicinais e manter registros confiáveis da produção.</p>
-        <p>Como esses dispositivos se comunicam pela rede, o cultivo fica suscetível a ataques cibernéticos. No episódio de novembro de 2026, câmaras frias de bancos de sangue na França tiveram a temperatura alterada a distância por um ataque cibernético. Em um cultivo, ataques desse tipo podem perder um lote inteiro sem sinal visível na planta, causar prejuízo à empresa e invalidar os registros de produção.</p>
+        <p>Como esses dispositivos se comunicam pela rede, o cultivo fica suscetível a ataques cibernéticos. Em novembro de 2026, ataques a sistemas de refrigeração elevaram a temperatura de freezers de supermercados europeus, e câmaras frias de bancos de sangue na França tiveram a temperatura alterada a distância. Em um cultivo, ataques desse tipo podem perder um lote inteiro sem sinal visível na planta, causar prejuízo à empresa e invalidar os registros de produção.</p>
         <p class="citacao">A computação quântica agrava o quadro: o tráfego cifrado capturado hoje pode ser armazenado e decifrado quando houver capacidade quântica suficiente.</p>
       </div>
       <div class="revela">
@@ -246,7 +246,7 @@ footer b{color:#fff}
     </div>
     <div class="objetivo revela">
       <h3 style="margin-top:0;color:#fff">Objetivo</h3>
-      <p>Desenvolver e avaliar um sistema cibernético-físico para CEA que monitora e controla automaticamente as variáveis de um cultivo indoor e protege as comunicações e os registros contra sabotagem, espionagem, falsificação e repetição de mensagens, com mecanismos convencionais e pós-quânticos.</p>
+      <p>Desenvolver e avaliar um sistema para CEA que permita monitorar e controlar automaticamente as variáveis ambientais de uma unidade de cultivo indoor, protegendo os processos automatizados e as informações sensíveis contra interferências, acessos indevidos e ataques cibernéticos, com mecanismos convencionais e pós-quânticos.</p>
     </div>
   </div>
 </section>
@@ -344,14 +344,14 @@ footer b{color:#fff}
     <h2 class="revela"><span class="num">4</span>Arquitetura do sistema</h2>
     <div class="zz">
       <div class="texto revela">
-        <p>O demonstrador é uma câmara de cultivo de microverdes de rabanete, iluminada por uma fita LED de cultivo que combina LEDs vermelhos e azuis, as faixas do espectro mais absorvidas pela clorofila.</p>
+        <p>O demonstrador é uma câmara de cultivo de microverdes de rabanete, com paredes refletivas, iluminada por uma fita LED de cultivo com LEDs vermelhos, azuis e brancos e ventilada por ventiladores nas paredes laterais. Um reservatório no fundo abriga a bomba de irrigação.</p>
         <p>O sistema organiza-se em três camadas. Na borda, nós ESP32 realizam o sensoriamento e a atuação. O gateway, uma Raspberry Pi 3B+, toma as decisões de controle localmente e assina cada registro de decisão. O ambiente remoto armazena o histórico e oferece o painel de acompanhamento. Como o ambiente remoto não participa do laço de controle, o cultivo permanece controlado na ausência de conexão com a internet.</p>
       </div>
       <figure class="foto-clara revela"><img src="assets/camara.jpg" alt="Câmara de cultivo do demonstrador com iluminação LED de cultivo"></figure>
     </div>
     <div class="revela">
         <h3>Sensoriamento e atuação</h3>
-        <p>Os nós sensores medem temperatura e umidade do ar (DHT11), umidade do solo (sensor capacitivo) e iluminância (TSL2591). O motor de decisão compara as leituras com as faixas e o fotoperíodo definidos pelo usuário e comanda o ventilador e a fita LED por PWM e a bomba de irrigação por relé, conforme a Figura 1.</p>
+        <p>Os nós sensores medem temperatura e umidade do ar (DHT11), umidade do solo (sensor capacitivo) e iluminância (LDR, um resistor dependente de luz). O motor de decisão compara as leituras com as faixas e o fotoperíodo definidos pelo usuário e comanda o ventilador e a fita LED por PWM e a bomba de irrigação por relé, conforme a Figura 1.</p>
     </div>
     <figure class="figura revela" style="max-width:760px;margin-left:auto;margin-right:auto"><svg viewBox="0 0 600 180" role="img" aria-label="Sensores ligados ao motor de decisão no gateway, que comanda os atuadores">
             <defs><marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4b5b77"/></marker></defs>
@@ -382,7 +382,7 @@ footer b{color:#fff}
         <div class="tabela"><table><thead><tr><th>Função</th><th>Componente</th><th>Controle</th></tr></thead><tbody>
           <tr><td>Temperatura e umidade do ar</td><td>DHT11</td><td>GPIO digital, leitura a cada 1 s</td></tr>
           <tr><td>Umidade do solo</td><td>Sensor capacitivo v1.2</td><td>Entrada analógica, calibrada</td></tr>
-          <tr><td>Iluminância</td><td>TSL2591</td><td>Barramento I2C</td></tr>
+          <tr><td>Iluminância</td><td>LDR (fotorresistor)</td><td>Entrada analógica, em divisor de tensão</td></tr>
           <tr><td>Iluminação</td><td>Fita LED de cultivo, 24 V</td><td>PWM de 5 kHz por MOSFET</td></tr>
           <tr><td>Ventilação</td><td>Ventilador DC de 12 V</td><td>PWM de 5 kHz por MOSFET</td></tr>
           <tr><td>Irrigação</td><td>Mini bomba DC de 5 V</td><td>Liga/desliga por relé</td></tr>
@@ -470,10 +470,10 @@ footer b{color:#fff}
   <div class="largura">
     <h2 class="revela"><span class="num">6</span>Resultados</h2>
     <div class="numeros revela">
-      <div class="num"><b>3</b><span>provas de conceito integradas</span></div>
-      <div class="num"><b>278 de 291</b><span>mensagens entregues pela malha</span></div>
-      <div class="num"><b>10–70 ms</b><span>da leitura à decisão assinada</span></div>
-      <div class="num"><b>2 h 36 min</b><span>de operação contínua da malha</span></div>
+      <div class="num"><b>137 h</b><span>de cultivo real com a segurança ativa</span></div>
+      <div class="num"><b>98,3%</b><span>das telemetrias registradas no cultivo</span></div>
+      <div class="num"><b>87–95%</b><span>de entrega com relays intermediários desativados</span></div>
+      <div class="num"><b>45–50 ms</b><span>de processamento por decisão assinada</span></div>
     </div>
     <div class="trilha">
       <div class="passo revela"><span class="ponto-t"></span>
@@ -484,14 +484,25 @@ footer b{color:#fff}
       </div>
       <div class="passo revela"><span class="ponto-t"></span>
         <h3>PoC2: segurança do enlace externo</h3>
-        <p class="verificar">A PoC2 foi avaliada com um catálogo de 14 ataques em oito configurações de segurança, e cada bloqueio foi atribuído a um controle específico. O enlace protegido bloqueou espionagem, conexões não autenticadas, acessos fora da permissão e registros adulterados; apenas a reexecução de um registro já assinado não foi bloqueada nesse enlace.</p>
-        <div class="tabela"><table class="verificar"><caption>Tabela 1: custo da proteção pós-quântica (PoC2).</caption><thead><tr><th>Mecanismo</th><th>Comparação</th><th style="text-align:right">Efeito</th></tr></thead><tbody><tr><td>Troca híbrida X25519MLKEM768</td><td>taxa de conexões</td><td class="n">−11,2%</td></tr><tr><td>Assinatura ML-DSA-44</td><td>tempo ante ECDSA</td><td class="n">+14,8%</td></tr></tbody></table></div>
+        <p>A PoC2 foi avaliada com um catálogo de 14 ataques em oito configurações de segurança, cada uma com um controle a mais que a anterior, o que permitiu atribuir cada bloqueio a um controle específico. Repetidos contra o sistema protegido, a escuta, a injeção de leituras e comandos e a falsificação do gateway, bem-sucedidas na PoC1, foram bloqueadas, e a adulteração do histórico passou a ser detectada pela assinatura. Apenas a reexecução de um registro já assinado não foi bloqueada nesse enlace.</p>
+        <div class="tabela"><table><caption>Tabela 1: custo das operações pós-quânticas, medido no gateway.</caption><thead><tr><th>Mecanismo</th><th>Comparação</th><th style="text-align:right">Efeito</th></tr></thead><tbody><tr><td>Troca híbrida X25519MLKEM768</td><td>taxa de conexões</td><td class="n">−11,2%</td></tr><tr><td>Assinatura ML-DSA-44</td><td>tempo ante ECDSA</td><td class="n">+14,8%</td></tr></tbody></table></div>
+        <div class="tabela"><table><caption>Tabela 2: custo da camada de segurança no sistema completo.</caption><thead><tr><th>Grandeza</th><th style="text-align:right">Efeito</th></tr></thead><tbody><tr><td>Memória residente acrescentada (menos de 1% do gateway)</td><td class="n">cerca de 7 MB</td></tr><tr><td>Processamento por decisão</td><td class="n">+45 a 50 ms</td></tr><tr><td>Energia por decisão (estimada)</td><td class="n">até 40 mJ</td></tr><tr><td>Tamanho do registro de decisão</td><td class="n">304 → 3.601 bytes</td></tr></tbody></table></div>
+        <p>Como a assinatura é feita depois da publicação do comando, esses custos não atrasaram a atuação.</p>
+        <details><summary>Ataques antes e depois dos controles <span>PoC1 × PoC2</span></summary><div class="corpo">
+          <div class="tabela"><table><thead><tr><th>Ataque</th><th>PoC1</th><th>PoC2</th></tr></thead><tbody>
+            <tr><td>1. Escuta</td><td>Receita, telemetria e decisões legíveis</td><td>Nenhuma telemetria obtida</td></tr>
+            <tr><td>2. Injeção</td><td>Telemetria e receita forjadas aceitas</td><td>Receita, comando e telemetria forjados recusados</td></tr>
+            <tr><td>3. Falsificação do gateway</td><td>Publicação aceita sem verificar a identidade</td><td>Publicação recusada; decisão forjada rejeitada pela assinatura</td></tr>
+            <tr><td>4. Intermediário na rede local</td><td>Atacante entre o gateway e o roteador</td><td>Fora do escopo; conteúdo passa a trafegar cifrado</td></tr>
+            <tr><td>5. Adulteração do histórico</td><td>Alteração sem nenhum indício</td><td>Alteração não impedida, mas detectada pela assinatura</td></tr>
+          </tbody></table></div></div></details>
         <details><summary>Configuração do transporte</summary><div class="corpo">
-          <p class="verificar">A sessão utiliza TLS 1.3 com AES-256-GCM e o grupo híbrido imposto; clientes sem o grupo híbrido, em TLS 1.2, sem certificado ou com autoridade certificadora desconhecida são recusados.</p></div></details>
+          <p>A sessão utiliza TLS 1.3 com AES-256-GCM e o grupo híbrido imposto; clientes sem o grupo híbrido, em TLS 1.2, sem certificado ou com autoridade certificadora desconhecida são recusados. Os mesmos resultados foram obtidos ao repetir a verificação na bancada da PoC3.</p></div></details>
       </div>
       <div class="passo revela"><span class="ponto-t"></span>
         <h3>PoC3: conectividade e segurança do enlace interno</h3>
-        <p>A malha BLE Mesh operou por 2 h 36 min: 278 mensagens de telemetria chegaram ao gateway e 13 se perderam (cerca de 4,5%). Em 60 s de captura, 26 das 31 mensagens foram recebidas de mais de um transmissor, o que evidencia a formação de caminhos alternativos sem configuração de rotas.</p>
+        <p>Com a malha BLE Mesh, o ciclo da PoC1 se manteve: a decisão assinada foi emitida entre 10 e 70 ms após a chegada da leitura, e o comando voltou ao atuador pela malha. Os nós retransmitiram as mensagens uns dos outros, formando caminhos alternativos sem configuração de rotas, e um nó sem enlace direto com o gateway foi alcançado por dois saltos, com 96,7% de entrega.</p>
+        <p>Havendo caminho alternativo, a desativação dos relays intermediários manteve a entrega entre 87% e 95%. Sem caminho alternativo, a interrupção do nó intermediário cortou a comunicação do nó da ponta, que voltou sem reconfiguração assim que o intermediário foi religado. Em 2 h 36 min de operação, 278 mensagens de telemetria chegaram ao gateway e 13 se perderam (cerca de 4,5%).</p>
         <details><summary>Ensaios de segurança do enlace interno <span>atacante sem credenciais da rede</span></summary><div class="corpo">
           <div class="tabela"><table><thead><tr><th>Ataque</th><th>Proteção</th><th>Resultado</th></tr></thead><tbody>
             <tr><td>Escuta do rádio sem a chave de rede</td><td>Cabeçalho ofuscado e conteúdo cifrado (AES-CCM)</td><td>Bloqueado</td></tr>
@@ -499,8 +510,32 @@ footer b{color:#fff}
             <tr><td>Entrada de nó não provisionado</td><td>Provisionamento apenas pelo provisionador</td><td>Contido pelo operador</td></tr>
             <tr><td>Mensagem de origem fora do mapa</td><td>Descarte na ponte BLE Mesh–MQTT</td><td>Bloqueado</td></tr>
             <tr><td>Repetição no rádio</td><td>Número de sequência e IV Index</td><td>Bloqueado</td></tr>
+            <tr><td>Injeção de telemetria pelo MQTT anônimo do gateway</td><td>Porta 1883 restrita à interface local</td><td>Bloqueado</td></tr>
           </tbody></table></div>
-          <p>Na integração, a decisão assinada foi emitida entre 10 e 70 ms após a chegada da leitura, e o backend verificou a assinatura de cada decisão.</p></div></details>
+          <p>Para evidenciar o efeito da pilha, os mesmos ataques foram repetidos contra uma configuração BLE sem Mesh, sem cifra, autenticação nem proteção contra repetição. Nela, a escuta, a forja e a repetição tiveram sucesso: uma leitura falsa de 5 °C levou o gateway a desligar o ventilador, e um comando capturado foi aplicado novamente minutos depois.</p></div></details>
+        <details><summary>Custo da malha nos nós de borda <span>BLE Mesh × BLE sem Mesh</span></summary><div class="corpo">
+          <div class="tabela"><table><thead><tr><th>Grandeza</th><th style="text-align:right">Efeito do BLE Mesh</th></tr></thead><tbody>
+            <tr><td>Memória flash dos nós</td><td class="n">+295 kB (+62% a 64%)</td></tr>
+            <tr><td>RAM estática dos nós</td><td class="n">+21 kB (+62% a 74%)</td></tr>
+            <tr><td>Tempo do comando ao estado confirmado, mediana</td><td class="n">−16,3%</td></tr>
+            <tr><td>Comandos sem confirmação do valor pedido</td><td class="n">23,3% → 14,4%</td></tr>
+          </tbody></table></div>
+          <p>Mesmo com o acréscimo, a imagem do firmware ocupa 57% da partição de aplicação de 1,5 MB, e o custo é fixo, sem crescer com a cadência de mensagens.</p></div></details>
+      </div>
+      <div class="passo revela"><span class="ponto-t"></span>
+        <h3>Operação em cultivo</h3>
+        <p>O sistema completo, com a malha da PoC3 e os controles da PoC2, conduziu por 137 h um lote de microverdes de rabanete, com germinação no escuro e crescimento sob fotoperíodo de 18 h. O gateway registrou 98,3% das telemetrias esperadas, e o ambiente remoto verificou a assinatura ML-DSA-44 de todas as decisões recebidas em operação normal.</p>
+        <p>A iluminância ficou na faixa-alvo em 94,6% das leituras, com a fita LED em controle de malha fechada, e a temperatura, em 100% da germinação e 91,9% do crescimento. A umidade do ar ficou acima do alvo nas duas fases, pois a maquete não tem atuador para essa variável, e a ventilação não resfria abaixo da temperatura ambiente. As sementes germinaram e seguiam em desenvolvimento ao fim do período analisado.</p>
+        <details><summary>Receita aplicada e maquete <span>duas fases, 47 h e 168 h</span></summary><div class="corpo">
+          <div class="tabela"><table><thead><tr><th>Fase</th><th>Temperatura</th><th>Umidade do ar</th><th>Umidade do substrato</th><th>Iluminância</th></tr></thead><tbody>
+            <tr><td>Germinação no escuro (47 h)</td><td>22,0 ± 2,5 °C</td><td>75 ± 10%</td><td>70 ± 8%</td><td>0 ± 50 lx, luz apagada</td></tr>
+            <tr><td>Crescimento com luz (168 h)</td><td>21,0 ± 3,0 °C</td><td>55 ± 10%</td><td>60 ± 10%</td><td>1.600 ± 90 lx, das 5 h às 23 h</td></tr>
+          </tbody></table></div>
+          <p>Nas duas fases, a ventilação periódica liga o ventilador a 50% por 2 min a cada 15 min, além do acionamento proporcional à temperatura.</p>
+          <img style="max-width:520px;margin:12px auto 4px" src="assets/figs/fig05-38a-maquete-aberta.jpg" alt="Maquete de cultivo com a iluminação acesa e as bandejas de cultivo" loading="lazy">
+          <figcaption>Compartimento com a iluminação acesa e as bandejas de cultivo.</figcaption>
+          <img style="max-width:520px;margin:12px auto 4px" src="assets/figs/fig05-38b-maquete-interior.jpg" alt="Interior da maquete, com o ventilador, a mangueira de irrigação e o reservatório" loading="lazy">
+          <figcaption>Interior da maquete, com o ventilador e a irrigação.</figcaption></div></details>
       </div>
     </div>
   </div>
@@ -510,14 +545,15 @@ footer b{color:#fff}
   <div class="largura">
     <div class="revela">
       <h2><span class="num">7</span>Conclusões</h2>
-      <p>O demonstrador controla o ambiente de forma automática, protege as comunicações contra espionagem e mantém decisões verificáveis, com resistência pós-quântica a custo mensurável. O projeto parte de duas hipóteses:</p>
-      <p class="hipotese"><b>H1.</b> A arquitetura protege as comunicações internas e externas contra acesso não autorizado e modificações indevidas. Os ensaios das três PoCs a sustentam nos enlaces avaliados.</p>
-      <p class="hipotese"><b>H2.</b> A rede BLE Mesh mantém a conectividade entre os nós ativos quando um transmissor é perdido, pela retransmissão entre os próprios nós.</p>
+      <p>Os quatro objetivos foram atendidos dentro do escopo do trabalho. O demonstrador controla o ambiente de forma automática, bloqueia no enlace externo os ataques previstos no escopo, descarta na borda as mensagens forjadas, repetidas ou de origem desconhecida e mantém decisões verificáveis, com resistência pós-quântica a custo compatível com o controle. As três hipóteses do trabalho foram avaliadas:</p>
+      <p class="hipotese"><b>H1. Eficácia dos controles: sustentada.</b> Os controles impedem ou detectam acessos não autorizados e modificações indevidas. No enlace externo, os ataques bem-sucedidos na PoC1 foram bloqueados na PoC2, exceto a reexecução de registros assinados; na borda, a malha descartou mensagens repetidas, cifradas com chave estrangeira ou de origem fora do mapa.</p>
+      <p class="hipotese"><b>H2. Custo da proteção: caracterizada.</b> A troca de chave híbrida reduziu em 11,2% a taxa de conexões, e a assinatura ML-DSA-44 aumentou em 14,8% o tempo de assinatura. No sistema completo, os controles acrescentaram cerca de 7 MB de memória e ampliaram o registro de decisão de 304 para 3.601 bytes, sem atrasar a atuação.</p>
+      <p class="hipotese"><b>H3. Continuidade da rede local: sustentada.</b> Com caminho alternativo, a desativação de relays intermediários manteve a entrega entre 87% e 95%. Sem ele, a comunicação voltou de forma autônoma, sem reconfiguração, assim que o nó intermediário retornou.</p>
     </div>
     <h3 class="revela" style="color:#fff">Contribuições</h3>
     <div class="tres revela">
       <div><h3>Conceitual</h3><p>Caso operacional de cultivo indoor orientado a ameaças, com requisitos e decisões arquiteturais derivados da visão de negócio.</p></div>
-      <div><h3>Engenharia</h3><p>Demonstrador integrado com firmware da borda, ponte BLE Mesh–MQTT, motor de decisão, backend, painel e assinatura pós-quântica.</p></div>
+      <div><h3>Engenharia</h3><p>Demonstrador integrado com firmware da borda, ponte BLE Mesh–MQTT, motor de decisão, backend, painel e assinatura pós-quântica, disponível em repositório público com contratos de mensagens e suíte de testes.</p></div>
       <div><h3>Metodológica</h3><p>Procedimento em bancada com catálogo de ataques reproduzível, medição de custos e rastreabilidade entre requisitos e evidências.</p></div>
     </div>
     <div class="revela">
@@ -540,6 +576,7 @@ footer b{color:#fff}
         <ul class="materiais">
           <li><a href="assets/banner-c04-2026.pdf"><svg class="ico"><use href="#i-pdf"/></svg>Banner <span>(PDF, 74 × 106 cm)</span></a></li>
           <li><a href="assets/press-release-c04-2026.pdf"><svg class="ico"><use href="#i-jornal"/></svg>Press release <span>(PDF)</span></a></li>
+          <li><a href="https://github.com/00Vini/tcc-cea-cps"><svg class="ico"><use href="#i-arquivo"/></svg>Repositório do projeto <span>(código, dados e testes)</span></a></li>
         </ul>
       </div>
       <div>
@@ -560,6 +597,7 @@ footer b{color:#fff}
 <li>FARIA, J. S. R. et al. Fazendas verticais: descrição, panorama mundial e perspectivas para o futuro. In: <em>Encontro Internacional sobre Gestão Empresarial e Meio Ambiente</em>. [S.l.]: [s.n.], 2020. p. 1–13.</li>
 <li>G1. <em>França investiga ataque cibernético contra câmaras frias de banco de sangue</em>. [S.l.]: [s.n.], 2026. Notícias. Disponível em: <a href="https://g1.globo.com/tecnologia/noticia/2026/11/04/franca-investiga-ataque-cibernetico-contra-camaras-frias-de-banco-de-sangue.ghtml">https://g1.globo.com/tecnologia/noticia/2026/11/04/franca-investiga-ataque-cibernetico-contra-camaras-frias-de-banco-de-sangue.ghtml</a>. Acesso em: 15 nov. 2026.</li>
 <li>GROVER, L. K. A fast quantum mechanical algorithm for database search. In: <em>Annual ACM Symposium on Theory of Computing (STOC '96)</em>. Philadelphia: Association for Computing Machinery, 1996. p. 212–219. Disponível em: <a href="https://dl.acm.org/doi/10.1145/237814.237866">https://dl.acm.org/doi/10.1145/237814.237866</a>. Acesso em: 29 mar. 2026.</li>
+<li>HACKERS atacam supermercados europeus e elevam temperatura de freezers a 50 °C. <em>G1</em>, [S.l.], 2 nov. 2026. Notícias. Disponível em: <a href="https://g1.globo.com/tecnologia/ciberseguranca/noticia/2026/11/02/hackers-atacam-supermercados-europeus-e-elevam-temperatura-de-freezers-a-50c.ghtml">https://g1.globo.com/tecnologia/ciberseguranca/noticia/2026/11/02/hackers-atacam-supermercados-europeus-e-elevam-temperatura-de-freezers-a-50c.ghtml</a>. Acesso em: 15 nov. 2026.</li>
 <li>INTERNATIONAL ORGANIZATION FOR STANDARDIZATION. <em>Information technology – Open Distributed Processing – Reference model: Overview – Part 1</em>. [S.l.], 1998. Disponível em: <a href="https://www.iso.org/standard/20696.html">https://www.iso.org/standard/20696.html</a>. Acesso em: 04 out. 2026.</li>
 <li>KWIATKOWSKI, K. et al. <em>Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3</em>. [S.l.], 2026. Disponível em: <a href="https://www.rfc-editor.org/rfc/rfc10024.html">https://www.rfc-editor.org/rfc/rfc10024.html</a>.</li>
 <li>MIR, M. S. et al. Vertical farming: the future of agriculture: a review. <em>The Pharma Innovation Journal</em>, [S. l.], v. 11, n. 2, p. 1175–1195, 2022. Suplemento. Disponível em: <a href="https://www.thepharmajournal.com/special-issue?year=2022&vol=11&issue=2S&ArticleId=10912">https://www.thepharmajournal.com/special-issue?year=2022&vol=11&issue=2S&ArticleId=10912</a>. Acesso em: 17 fev. 2026.</li>
